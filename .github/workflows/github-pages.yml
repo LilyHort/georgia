@@ -6,46 +6,72 @@ on:
       - main
   workflow_dispatch:
 
+# По умолчанию — только чтение; права на публикацию выдаются лишь job deploy
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Не прерывать уже идущую публикацию: новый запуск дождётся окончания предыдущего
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
+      # Действия закреплены по SHA коммита (тег можно перевесить, коммит — нет)
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '20'
           cache: npm
 
+      # --ignore-scripts: не запускать install-скрипты пакетов. Для сборки они не нужны
+      # (это только sharp для `npm run optimize` и fsevents для macOS).
+      # npm иногда падает с «Exit handler never called!» и при этом возвращает 0,
+      # поэтому до трёх попыток и явная проверка, что gulp установлен.
       - name: Install dependencies
-        run: npm ci
+        timeout-minutes: 10
+        run: |
+          for attempt in 1 2 3; do
+            if npm ci --no-audit --no-fund --ignore-scripts && [ -x node_modules/.bin/gulp ]; then
+              exit 0
+            fi
+            echo "::warning::npm ci не удался (попытка $attempt), повторяю"
+            rm -rf node_modules
+            sleep 10
+          done
+          echo "::error::Не удалось установить зависимости"
+          exit 1
 
       - name: Build
         run: npm run build
 
+      - name: Check build output
+        run: test -s build/index.html
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

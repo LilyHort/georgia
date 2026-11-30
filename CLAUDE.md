@@ -102,6 +102,9 @@ source/
 
 ## Подводные камни окружения
 
+- В глобальном `~/.npmrc` пользователя реестр — зеркало `npm.prakticum-team.ru` (из курса). Из GitHub Actions оно не отвечает (npm ci висел 8 мин и падал). Поэтому в проекте есть `.npmrc` с `registry=https://registry.npmjs.org/`, а `resolved` в `package-lock.json` переписаны на npmjs (integrity те же). Глобальный `~/.npmrc` не трогать.
+- CI: действия закреплены по SHA, `npm ci --ignore-scripts` (sharp нужен только для `npm run optimize`, в gulpfile он импортируется лениво), Node 20 — по `engines` в package.json.
+
 - `python3 -m http.server` из папки на Desktop падает с `PermissionError` (macOS) — для превью использовать `npx browser-sync` (см. launch.json).
 - Тайлы CARTO (basemaps.cartocdn.com) теперь показывают «API KEY REQUIRED» — не использовать без ключа.
 - browser-sync кэширует: при проверке добавлять `?v=N` к URL.
