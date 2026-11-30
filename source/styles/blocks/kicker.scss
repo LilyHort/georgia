@@ -1,0 +1,20 @@
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  &::before {
+    width: 28px;
+    height: 1px;
+    content: "";
+    background: currentcolor;
+  }
+}
+
+.kicker--dark {
+  color: var(--wine);
+}

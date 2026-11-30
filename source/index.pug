@@ -1,20 +1,25 @@
+include blocks/data.pug
+include blocks/icons.pug
+
 doctype html
-html(lang="en")
-    head
-        meta(charset="UTF-8")
-        meta(name="viewport", content="width=, initial-scale=1.0")
-        title Document
-        link(rel="preconnect", href="https://fonts.googleapis.com")
-        link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
-        link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&subset=latin,cyrillic&display=swap")
-        link(rel="stylesheet", href="styles/style.css")
-    body.page 
-        include header.pug
-        main.main
-            .main__wrapper
-                include hero.pug
-                include cards.pug
-                include map.pug
-        footer.footer     
-            .footer__wrapper
-        script(src="scripts/index.js" defer)
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Сакартвело 2026 — дневник маршрута
+    meta(name="description" content="Маршрут нашей поездки по Грузии в 2026 году: 22 точки от Казбека до Вашловани.")
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap")
+    link(rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css")
+    link(rel="stylesheet" href="styles/style.css")
+  body.page
+    include blocks/header.pug
+    main
+      include blocks/hero.pug
+      include blocks/intro.pug
+      include blocks/route.pug
+    include blocks/footer.pug
+    .toast.js-toast(role="status" aria-live="polite")
+    script(src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer)
+    script(src="scripts/index.js" defer)

@@ -1,0 +1,19 @@
+-
+  const regionCount = new Set(stops.map((s) => s.region.split(' · ')[0])).size
+  const stats = [
+    [stops.length, 'точки маршрута'],
+    [regionCount, 'регионов'],
+    [stops.filter((s) => s.night).length, 'ночёвок на природе'],
+    [stops.filter((s) => s.maybe).length, 'точек «если повезёт»'],
+  ]
+
+section.intro#about(aria-labelledby="about-title")
+  div
+    span.kicker.kicker--dark О поездке
+    h2.intro__title#about-title Горы, каньоны, море и пещерные города
+  p.intro__text Мы начинаем в Степанцминде под Казбеком, едем на запад через Имеретию к Чёрному морю, поднимаемся в Аджарию и Месхети и заканчиваем на востоке — в Кахетии и Хевсурети. Точки с жёлтой меткой зависят от погоды и дорог: решаем по ситуации.
+  dl.stats
+    each stat in stats
+      .stats__item
+        dt.stats__label= stat[1]
+        dd.stats__value= stat[0]

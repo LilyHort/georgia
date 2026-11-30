@@ -1,0 +1,27 @@
+:root {
+  --paper: #f6f1e7;
+  --paper-2: #efe7d8;
+  --card: #fffdf8;
+  --ink: #221c18;
+  --ink-2: #5b5048;
+  --ink-3: #8a7e73;
+  --line: #ddd2c0;
+  --wine: #8e1f2f;
+  --wine-dark: #761827;
+  --olive: #56653a;
+  --olive-soft: #e6ead9;
+  --amber: #a8641c;
+  --amber-soft: #f5e6cf;
+  --night: #3d4f7a;
+  --night-soft: #e2e7f2;
+  --serif: "Cormorant Garamond", georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", menlo, monospace;
+  --radius: 14px;
+  --header-h: 60px;
+  --container: 1320px;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+
+$bp-tablet: 960px;
+$bp-mobile: 560px;

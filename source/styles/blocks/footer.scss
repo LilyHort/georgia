@@ -1,23 +1,34 @@
 .footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: rgb(230, 130, 50, 0.7);
+  padding: 64px var(--gutter);
+  color: #e9e1d4;
+  background: var(--ink);
 }
 
-.footer__wrapper {
-    background-image:
-        url("../../images/compass@1x.webp"),
-        url("../../images/compass@1x.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 300px;
-    width: 300px;
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: var(--container);
+  margin: 0 auto;
+}
 
-    @media (min-resolution: 2dppx) {
-        background-image:
-            url("../../images/compass@2x.webp"),
-            url("../../images/compass@2x.png");
-    }
+.footer__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.footer__accent {
+  color: #e3a9a2;
+}
+
+.footer__text {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 13px;
+  color: #a89c8e;
 }
