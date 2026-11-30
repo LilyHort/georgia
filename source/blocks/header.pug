@@ -1,8 +1,15 @@
 header.header.js-header#top
   a.header__brand(href="#top" aria-label="Сакартвело 2026 — в начало")
-    //- Грузинский крест (болнур-кацхури)
-    svg.header__cross(viewBox="0 0 24 24" aria-hidden="true")
-      path(fill="#c8283a" d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z")
+    //- Флаг Грузии: красный крест Святого Георгия и четыре болнур-кацхури на белом поле
+    svg.header__flag(viewBox="0 0 30 20" aria-hidden="true")
+      rect(width="30" height="20" rx="2" fill="#fff")
+      g(fill="#e8112d")
+        path(d="M13 0h4v8h13v4H17v8h-4v-8H0V8h13z")
+        path(transform="translate(6.5 4)" d="M-.9-2.2h1.8L.45-.45 2.2-.9v1.8L.45.45.9 2.2H-.9L-.45.45-2.2.9V-.9L-.45-.45z")
+        path(transform="translate(23.5 4)" d="M-.9-2.2h1.8L.45-.45 2.2-.9v1.8L.45.45.9 2.2H-.9L-.45.45-2.2.9V-.9L-.45-.45z")
+        path(transform="translate(6.5 16)" d="M-.9-2.2h1.8L.45-.45 2.2-.9v1.8L.45.45.9 2.2H-.9L-.45.45-2.2.9V-.9L-.45-.45z")
+        path(transform="translate(23.5 16)" d="M-.9-2.2h1.8L.45-.45 2.2-.9v1.8L.45.45.9 2.2H-.9L-.45.45-2.2.9V-.9L-.45-.45z")
+      rect(x=".5" y=".5" width="29" height="19" rx="1.5" fill="none" stroke="#221c18" stroke-opacity=".18")
     | Сакартвело
     small.header__year 2026
   nav.header__nav(aria-label="Разделы")

@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "georgia-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 3000
+    },
+    {
       "name": "georgia-build",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["browser-sync", "start", "-s", "build/", "--port", "4173", "--no-notify", "--no-ui", "--no-open"],

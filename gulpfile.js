@@ -32,11 +32,13 @@ const PATHS_TO_STATIC = [
   `!${PATH_TO_SOURCE}**/README.md`,
 ];
 let isDevelopment = true;
+// Версия для ссылок на CSS/JS (?v=…), чтобы браузер не брал старые файлы из кэша
+const ASSET_VERSION = process.env.GITHUB_SHA?.slice(0, 7) || Date.now().toString(36);
 
 export function processMarkup () {
   return src(`${PATH_TO_SOURCE}*.pug`)
     .pipe(plumber())
-    .pipe(pug({ pretty: isDevelopment }))
+    .pipe(pug({ pretty: isDevelopment, locals: { assetVersion: ASSET_VERSION } }))
     .pipe(htmlmin({ collapseWhitespace: !isDevelopment }))
     .pipe(dest(PATH_TO_DIST))
     .pipe(server.stream());

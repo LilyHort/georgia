@@ -28,10 +28,12 @@
   text-decoration: none;
 }
 
-.header__cross {
+.header__flag {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 20px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgb(20 14 10 / 0.25);
 }
 
 .header__year {

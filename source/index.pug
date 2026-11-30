@@ -12,7 +12,7 @@ html(lang="ru")
     link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
     link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap")
     link(rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css")
-    link(rel="stylesheet" href="styles/style.css")
+    link(rel="stylesheet" href=`styles/style.css?v=${assetVersion}`)
   body.page
     include blocks/header.pug
     main
@@ -22,4 +22,4 @@ html(lang="ru")
     include blocks/footer.pug
     .toast.js-toast(role="status" aria-live="polite")
     script(src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer)
-    script(src="scripts/index.js" defer)
+    script(src=`scripts/index.js?v=${assetVersion}` defer)
