@@ -1,0 +1,50 @@
+.chapter {
+  margin-top: 56px;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.chapter__head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.chapter__num {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--wine);
+}
+
+.chapter__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.chapter__range {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--ink-3);
+
+  @media (max-width: $bp-mobile) {
+    display: none;
+  }
+}
+
+.chapter__stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

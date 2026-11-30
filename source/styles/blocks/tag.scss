@@ -1,0 +1,31 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--olive);
+  background: var(--olive-soft);
+  border-radius: 999px;
+}
+
+.tag--region {
+  padding-left: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: none;
+}
+
+.tag--maybe {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.tag--night {
+  color: var(--night);
+  background: var(--night-soft);
+}

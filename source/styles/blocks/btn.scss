@@ -1,0 +1,50 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font: 600 13px/1.2 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: var(--paper);
+    border-color: #c8b9a6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 2px;
+  }
+}
+
+.btn--primary {
+  background: var(--wine);
+  border-color: var(--wine);
+
+  .page & {
+    color: #fff;
+  }
+
+  &:hover {
+    background: var(--wine-dark);
+    border-color: var(--wine-dark);
+  }
+}
+
+.btn--coords {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.btn__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}

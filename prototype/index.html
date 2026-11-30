@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сакартвело 2026 — дневник маршрута</title>
+  <meta name="description" content="Маршрут нашей поездки по Грузии в 2026 году: 22 точки от Казбека до Вашловани.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --paper-2: #efe7d8;
+      --card: #fffdf8;
+      --ink: #221c18;
+      --ink-2: #5b5048;
+      --ink-3: #8a7e73;
+      --line: #ddd2c0;
+      --wine: #8e1f2f;
+      --wine-soft: #f3dfe0;
+      --olive: #56653a;
+      --olive-soft: #e6ead9;
+      --amber: #a8641c;
+      --amber-soft: #f5e6cf;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      --radius: 14px;
+      --header-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 1000;
+      height: var(--header-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(16px, 4vw, 48px);
+      color: #fff;
+      transition: background .3s, color .3s, box-shadow .3s;
+    }
+    .site-header.is-solid {
+      background: rgb(246 241 231 / .94);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--serif); font-size: 24px; font-weight: 700;
+      text-decoration: none; letter-spacing: .01em;
+    }
+    .brand svg { width: 22px; height: 22px; flex: none; }
+    .brand small { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .2em; opacity: .7; }
+    .site-nav { display: flex; gap: clamp(12px, 3vw, 32px); }
+    .site-nav a {
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      opacity: .85;
+    }
+    .site-nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: min(92vh, 860px);
+      display: flex; align-items: flex-end;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgb(20 14 10 / .35) 0%, rgb(20 14 10 / 0) 30%, rgb(20 14 10 / .25) 55%, rgb(20 14 10 / .82) 100%),
+        url("../source/images/gergety@2x.webp") center 40% / cover no-repeat;
+    }
+    .hero__inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px) clamp(40px, 8vh, 88px);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .hero h1 {
+      margin: 14px 0 8px;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(46px, 13vw, 176px);
+      line-height: .9;
+      letter-spacing: -.01em;
+    }
+    .hero h1 em { font-style: italic; font-weight: 500; color: #f1d3c3; }
+    .hero__lede {
+      max-width: 34ch;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.25;
+      font-style: italic;
+    }
+    .hero__scroll {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 32px;
+      padding: 12px 20px;
+      font-size: 14px; font-weight: 700; color: var(--ink);
+      background: var(--paper); border-radius: 999px; text-decoration: none;
+      transition: transform .2s;
+    }
+    .hero__scroll:hover { transform: translateY(-2px); }
+
+    /* ---------- Intro / stats ---------- */
+    .intro {
+      max-width: 1320px; margin: 0 auto;
+      padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(32px, 5vw, 56px);
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px);
+      align-items: end;
+    }
+    .intro h2 {
+      margin: 12px 0 0;
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02;
+    }
+    .intro p { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 52ch; }
+    .kicker--dark { color: var(--wine); }
+    .stats {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
+    }
+    .stat { padding: 20px 20px 22px 0; }
+    .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+    .stat b {
+      display: block;
+      font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: 1;
+    }
+    .stat span { font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: .04em; }
+
+    /* ---------- Route layout ---------- */
+    .route {
+      max-width: 1320px; margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px) 96px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+      gap: clamp(32px, 4vw, 64px);
+      align-items: start;
+    }
+    .route__map {
+      position: sticky; top: calc(var(--header-h) + 20px);
+      height: calc(100vh - var(--header-h) - 40px);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      order: 2;
+    }
+    #map { position: absolute; inset: 0; background: var(--paper-2); }
+    .map-tiles { filter: sepia(.35) saturate(.75) brightness(1.03) contrast(.95); }
+    .map-legend {
+      position: absolute; left: 12px; bottom: 12px; z-index: 500;
+      display: flex; gap: 14px; flex-wrap: wrap;
+      padding: 8px 12px;
+      font-size: 12px; font-weight: 600; color: var(--ink-2);
+      background: rgb(255 253 248 / .92); border-radius: 10px;
+      box-shadow: 0 2px 10px rgb(0 0 0 / .08);
+    }
+    .map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+    .timeline { order: 1; }
+
+    /* Chapter */
+    .chapter { margin-top: 56px; }
+    .chapter:first-child { margin-top: 0; }
+    .chapter__head {
+      display: flex; align-items: baseline; gap: 16px;
+      padding-bottom: 14px; margin-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .chapter__num { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--wine); }
+    .chapter__title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3vw, 36px); line-height: 1.1; }
+    .chapter__range { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .08em; white-space: nowrap; }
+
+    /* Stop */
+    .stops { list-style: none; margin: 0; padding: 0; }
+    .stop {
+      position: relative;
+      display: grid; grid-template-columns: 52px 1fr;
+      gap: 0 18px;
+      padding: 28px 0 8px;
+    }
+    .stop::before { /* route line */
+      content: ""; position: absolute; left: 25px; top: 0; bottom: 0;
+      border-left: 2px dashed var(--line);
+    }
+    .stops .stop:first-child::before { top: 44px; }
+    .stops .stop:last-child::before { bottom: auto; height: 44px; }
+    .stop__num {
+      position: relative; z-index: 1;
+      width: 52px; height: 52px; margin-top: 4px;
+      display: grid; place-items: center;
+      font-family: var(--serif); font-size: 24px; font-weight: 700;
+      color: var(--wine); background: var(--paper);
+      border: 2px solid var(--wine); border-radius: 50%;
+      transition: background .25s, color .25s, transform .25s;
+    }
+    .stop.is-active .stop__num { background: var(--wine); color: #fff; transform: scale(1.06); }
+    .stop__body {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow .25s, border-color .25s;
+    }
+    .stop.is-active .stop__body { border-color: #cdb9a5; box-shadow: 0 12px 32px rgb(60 35 20 / .10); }
+    .stop__photo {
+      aspect-ratio: 16 / 9; width: 100%; object-fit: cover;
+      background: var(--paper-2);
+    }
+    .stop__content { padding: 18px 22px 20px; }
+    .stop__meta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px;
+      font-size: 12px; font-weight: 700; letter-spacing: .02em;
+      color: var(--olive); background: var(--olive-soft);
+      border-radius: 999px;
+    }
+    .tag--region { color: var(--ink-3); background: none; padding-left: 0; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+    .tag--maybe { color: var(--amber); background: var(--amber-soft); }
+    .tag--night { color: #3d4f7a; background: #e2e7f2; }
+    .stop__title {
+      margin: 8px 0 6px;
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1;
+    }
+    .stop__text { margin: 0; color: var(--ink-2); }
+    .stop__note {
+      margin: 12px 0 0; padding: 10px 14px;
+      font-size: 14px; color: #6e4a1f;
+      background: var(--amber-soft); border-radius: 10px;
+    }
+    .stop__actions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px;
+      font: 600 13px/1.2 var(--sans);
+      color: var(--ink); text-decoration: none;
+      background: transparent;
+      border: 1px solid var(--line); border-radius: 999px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--paper); border-color: #c8b9a6; }
+    .btn:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+    .btn--primary { color: #fff; background: var(--wine); border-color: var(--wine); }
+    .btn--primary:hover { background: #761827; border-color: #761827; }
+    .btn--coords { font-family: var(--mono); font-weight: 500; font-size: 12px; }
+    .btn svg { width: 14px; height: 14px; flex: none; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 2000;
+      padding: 12px 18px;
+      font-size: 14px; font-weight: 600; color: #fff;
+      background: var(--ink); border-radius: 12px;
+      box-shadow: 0 10px 30px rgb(0 0 0 / .25);
+      opacity: 0; transform: translate(-50%, 12px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Leaflet markers */
+    .pin {
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
+      font: 700 13px/1 var(--sans);
+      color: var(--wine); background: #fff;
+      border: 2px solid var(--wine); border-radius: 50%;
+      box-shadow: 0 2px 6px rgb(0 0 0 / .25);
+      transition: transform .2s, background .2s, color .2s;
+    }
+    .pin--maybe { border-color: var(--amber); color: var(--amber); border-style: dashed; }
+    .pin.is-active { background: var(--wine); color: #fff; border-style: solid; border-color: var(--wine); transform: scale(1.3); }
+    .leaflet-marker-icon.is-front { z-index: 9999 !important; }
+    .leaflet-popup-content { font-family: var(--sans); margin: 10px 14px; }
+    .leaflet-popup-content b { font-family: var(--serif); font-size: 18px; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink); color: #e9e1d4;
+      padding: 64px clamp(20px, 5vw, 64px);
+    }
+    .site-footer__inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end;
+    }
+    .site-footer h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 5vw, 56px); line-height: 1; }
+    .site-footer h2 em { color: #e3a9a2; }
+    .site-footer p { margin: 0; font-size: 13px; color: #a89c8e; max-width: 46ch; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .intro { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .route { grid-template-columns: 1fr; }
+      .route__map {
+        order: 0; position: relative; top: 0;
+        height: 60vh; min-height: 360px;
+      }
+    }
+    @media (max-width: 560px) {
+      .site-nav { display: none; }
+      .stop { grid-template-columns: 36px 1fr; gap: 0 12px; }
+      .stop::before { left: 17px; }
+      .stop__num { width: 36px; height: 36px; font-size: 18px; }
+      .stops .stop:first-child::before { top: 40px; }
+      .stop__content { padding: 16px 16px 18px; }
+      .chapter__range { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Сакартвело 2026 — в начало">
+      <!-- Грузинский крест (болнур-кацхури) -->
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#c8283a" d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg>
+      Сакартвело <small>2026</small>
+    </a>
+    <nav class="site-nav" aria-label="Разделы">
+      <a href="#about">О поездке</a>
+      <a href="#route">Маршрут</a>
+      <a href="#map-anchor">Карта</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <span class="kicker">Дневник путешествия · Грузия</span>
+        <h1 id="hero-title">Сакартвело <em>’26</em></h1>
+        <p class="hero__lede">Второй год подряд мы отправляемся навстречу приключениям — от ледников Казбека до полупустынь Вашловани.</p>
+        <a class="hero__scroll" href="#route">Смотреть маршрут ↓</a>
+      </div>
+    </section>
+
+    <section class="intro" id="about" aria-labelledby="about-title">
+      <div>
+        <span class="kicker kicker--dark">О поездке</span>
+        <h2 id="about-title">Горы, каньоны, море и пещерные города</h2>
+      </div>
+      <p>Мы начинаем в Степанцминде под Казбеком, едем на запад через Имеретию к Чёрному морю, поднимаемся в Аджарию и Месхети и заканчиваем на востоке — в Кахетии и Хевсурети. Точки с жёлтой меткой зависят от погоды и дорог: решаем по ситуации.</p>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="route" id="route" aria-label="Маршрут">
+      <div class="route__map" id="map-anchor">
+        <div id="map" role="region" aria-label="Карта маршрута"></div>
+        <div class="map-legend" aria-hidden="true">
+          <span><i style="background:#8e1f2f"></i>Точка маршрута</span>
+          <span><i style="border:2px dashed #a8641c"></i>Если повезёт</span>
+        </div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <h2>Гзас гаумарджос — <em>счастливого пути!</em></h2>
+      <p>Маршрут составлен нами. Описания дополнены по открытым источникам — ссылки «Подробнее» ведут на них. Координаты стоит перепроверить перед выездом.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const IMG = '../source/images/';
+
+    const chapters = [
+      { title: 'Казбеги и Картли', from: 1 },
+      { title: 'Имеретия: каньоны и пещеры', from: 3 },
+      { title: 'Самегрело и Сванетия', from: 8 },
+      { title: 'Чёрное море и Аджария', from: 11 },
+      { title: 'Гурия и Месхети', from: 15 },
+      { title: 'Восток: Кахетия и Хевсурети', from: 20 },
+    ];
+
+    const stops = [
+      { place: 'Степанцминда', region: 'Казбеги', tags: ['Старт', 'Горы'], night: true,
+        lat: 42.6561, lng: 44.6453, photo: 'stephancminda.jpeg',
+        text: 'Старт маршрута. Гергетская церковь Святой Троицы XIV века стоит на высоте около 2170 м прямо под Казбеком (5033 м). Подняться к ней можно пешком за полтора-два часа или по серпантину на машине. Ночлег — в гостевом доме или кемпинге.',
+        link: 'https://gotrip.ge/blog/chto-posmotret/stepantsminda-kazbegi/' },
+      { place: 'Уплисцихе', region: 'Шида-Картли', tags: ['История'],
+        lat: 41.964158, lng: 44.185685, photo: 'uplistsikhe.jpeg',
+        text: 'Древний пещерный город, один из первых на территории Грузии. Жилища, залы и святилища высечены прямо в скале; город стоял на караванном пути и был крупным торговым центром. До Гори — около 10 км.',
+        link: 'https://gotrip.ge/blog/chto-posmotret/uplistsikhe/' },
+      { place: 'Эко-кемпинг Агви', region: 'Имеретия', tags: ['Переезд'], night: true,
+        lat: 42.587277, lng: 42.700982, photo: 'aghvi-eco-camping-in-georgia-in-campsaround-13.jpg',
+        text: 'Долгий переезд на запад — без раскачки сразу едем к кемпингу на окраине деревни Агви, останавливаясь только у самых живописных мест. Хозяева готовят из местных продуктов и каждый день пекут хлеб в традиционной печи. Вечером — отдых у костра.',
+        link: 'https://www.instagram.com/aghvi.camping/' },
+      { place: 'Каньон Окаце', region: 'Имеретия', tags: ['Природа', 'Треккинг'],
+        lat: 42.454770, lng: 42.549449, photo: 'okace.jpg',
+        text: 'Подвесная тропа тянется вдоль отвесной стены каньона, а финальная смотровая площадка нависает над обрывом глубиной больше 100 метров. Выходим с утра — впечатлений хватит на весь день. Неподалёку — водопад Кинчха.',
+        link: 'https://www.advantour.com/rus/georgia/kutaisi/okatse-canyon.htm' },
+      { place: 'Кемпинг «Под двумя дубами»', region: 'Имеретия', tags: ['Отдых'], night: true,
+        lat: 42.362143, lng: 42.597318, photo: 'oaks.jpg',
+        text: 'Каньоны позади, ноги гудят, а глаза полны впечатлений. Ставим палатки, ужинаем и как следует высыпаемся перед новым днём.',
+        link: 'https://www.booking.com/hotel/ge/campsite-under-two-oaks.ru.html' },
+      { place: 'Пещера Прометея', region: 'Имеретия', tags: ['Природа'],
+        lat: 42.376668, lng: 42.600808, photo: 'prometheus-cave-formed.jpg',
+        text: 'Огромный подземный мир со сталактитами, сталагмитами и подземной рекой. Туристическая тропа длиной около 1,4 км проходит через несколько залов с цветной подсветкой; в конце можно проплыть часть пути на лодке. Внутри прохладно — возьмите кофту.',
+        link: 'https://www.advantour.com/rus/georgia/kutaisi/prometheus-cave.htm' },
+      { place: 'Санатории Цхалтубо', region: 'Имеретия', tags: ['Заброшки', 'Фото'],
+        lat: 42.327720, lng: 42.602638, photo: 'chaltubo.jpeg',
+        text: 'Советский курорт на радоновых источниках, где любил лечиться Сталин. Величественные здания с колоннами и мраморными лестницами стоят в запустении — атмосфера таинственная и немного жутковатая. Место для сталкерских прогулок и необычных фото.',
+        link: 'https://dzen.ru/a/Zh_eD9cHVTY55uX1' },
+      { place: 'Крепость Нокалакеви', region: 'Самегрело', tags: ['История'],
+        lat: 42.357865, lng: 42.193240, photo: 'nokalakevi.jpg',
+        text: 'Византийцы называли её Археополис, грузинские летописи — «трижды обнесённой стенами крепостью». Стены IV–VI веков опоясывают холм в излучине реки Техури; в VI веке здесь шли войны Византии и Персии за Лазику.',
+        link: 'https://travelgeorgia.ru/98/' },
+      { place: 'Горячие источники Нокалакеви', region: 'Самегрело', tags: ['Отдых'], night: true,
+        lat: 42.365617, lng: 42.195372, photo: 'nokalakevis-gogirdovani-tsqlebi-1.jpg',
+        text: 'Спускаемся к серным источникам у реки — возможно, прямо здесь поставим палатки. Тёплая вода, расслабление после долгого дня и ночлег под звёздами.',
+        link: 'https://georgiantravelguide.com/ru/nokalakevis-gogirdovani-tsqlebi' },
+      { place: 'Местия', region: 'Сванетия', tags: ['Горы', 'История'], maybe: 'Если позволит погода',
+        lat: 43.039262, lng: 42.730278, photo: 'mestiya.jpg',
+        text: 'Высокогорный посёлок в сердце Сванетии, известный средневековыми каменными башнями. В планах — сванские башни, комплекс Маргиани, минеральный источник и канатная дорога Хацвали, если работает.',
+        link: 'https://gotrip.ge/blog/chto-posmotret/mestiya-chto-posmotret/' },
+      { place: 'Пляж Уреки', region: 'Гурия · побережье', tags: ['Море'],
+        lat: 41.997682, lng: 41.758343, photo: 'sea.jpeg',
+        text: 'Редкий для Грузии песчаный пляж: обычно здесь галька, а в Уреки мягкий тёмно-серый, почти чёрный песок. Он содержит магнетит, и его считают целебным.',
+        link: 'https://101hotels.com/georgia/ureki/camping_in_ureki.html' },
+      { place: 'Крепость Петра', region: 'Аджария', tags: ['История', 'Море'],
+        lat: 41.767854, lng: 41.753856, photo: 'petra-fortress.jpg',
+        text: 'Руины византийской твердыни VI века на скалистом мысе над Чёрным морем у Цихисдзири. С холма открывается вид на побережье в сторону Батуми.',
+        link: 'https://www.advantour.com/rus/georgia/batumi/petra.htm' },
+      { place: 'Кемпинг у водопада Мирвети', region: 'Аджария', tags: ['Природа'], night: true,
+        lat: 41.530475, lng: 41.710530, photo: 'mirveti.jpeg',
+        text: 'Ночёвка после Петры. Водопад высотой около 20 м прячется в самшитовом ущелье в 20–25 км от Батуми, а в деревне сохранился средневековый арочный мост.',
+        link: 'https://georgia.to/ru/places-to-go/adjara/mirveti-waterfall/' },
+      { place: 'Хуло', region: 'Верхняя Аджария', tags: ['Горы', 'Еда'], maybe: 'Если позволит дорога',
+        lat: 41.636345, lng: 42.296034, photo: 'hulo.jpg',
+        text: 'Горный посёлок в «потайной Аджарии» — здесь чувствуется нетуристическая Грузия. Пробуем знаменитую хулойскую картошку и едем на канатной дороге Хуло — Таго над ущельем.',
+        link: 'https://batumilife.com/hulo/' },
+      { place: 'Гомисмта', region: 'Гурия', tags: ['Горы'], maybe: 'Если повезёт',
+        lat: 41.827945, lng: 42.158217, photo: 'gomismta.webp',
+        text: '«Королевство облаков» в сердце Гурии: летнее высокогорное поселение на высоте около 2000 м. Утром здесь часто оказываешься над морем облаков.',
+        link: 'https://v-georgia.com/showplaces/gomis-mta-pervozdannaya-priroda-vyshe-oblakov/' },
+      { place: 'Крепость Хертвиси', region: 'Самцхе-Джавахети', tags: ['История'],
+        lat: 41.479628, lng: 43.285770, photo: 'caption.jpg',
+        text: 'Одна из древнейших и лучше всего сохранившихся крепостей Грузии. Стоит на скале у слияния рек Кура и Паравани.',
+        link: 'https://v-georgia.com/showplaces/xarcvisi-odna-iz-naistarejshix-krepostej-gruzii-2/' },
+      { place: 'Вардзия', region: 'Самцхе-Джавахети', tags: ['История'],
+        lat: 41.381076, lng: 43.284224, photo: 'vardzia.jpg',
+        text: 'Огромный пещерный монастырь XII–XIII веков, связанный с именем царицы Тамары. Сотни помещений вырублены в скале в несколько ярусов на высоте около 1300 м.',
+        link: 'http://advantour.com/rus/georgia/vardzia.htm' },
+      { place: 'Озеро Табацкури', region: 'Самцхе-Джавахети', tags: ['Природа'],
+        lat: 41.645570, lng: 43.626242, photo: 'tabackuri.jpg',
+        text: 'Одно из самых глубоких и крупных озёр Грузии на высоте почти 2000 м. Вулканическое озеро в кольце гор, с чистой водой, крутыми берегами и островком, где гнездятся птицы.',
+        link: 'https://georgiantravelguide.com/ru/ozero-tabackuri' },
+      { place: 'Обсерватория Абастумани', region: 'Самцхе-Джавахети', tags: ['Наука', 'Звёзды'], maybe: 'Если получится',
+        lat: 41.754647, lng: 42.832104, photo: 'abastumani.jpeg',
+        text: 'Первая высокогорная обсерватория СССР, основанная в 1932 году на горе Канобили. Чистый горный воздух и почти полное отсутствие засветки — отличное место, чтобы смотреть на звёзды.',
+        link: 'https://v-georgia.com/showplaces/observatoriya-v-abastumani-mesto-gde-mozhno-smotret-na-zvezdy/' },
+      { place: 'Цветные горы', region: 'Кахетия', tags: ['Природа', 'Фото'],
+        lat: 41.541436, lng: 45.248625, photo: 'mravalckaro.jpeg',
+        text: 'Полосатые склоны в красных, охристых и зелёных тонах в полупустыне на востоке Грузии. Пейзаж больше похож на Марс, чем на Кавказ.',
+        link: 'https://georgiantravelguide.com/ru/raznocvetnye-gory-mravalckaro' },
+      { place: 'Нацпарк Вашловани', region: 'Кахетия', tags: ['Природа'], night: true,
+        lat: 41.246119, lng: 45.843801, photo: 'vashlovani.jpg',
+        text: 'Самый засушливый уголок страны у границы с Азербайджаном: саванна, каньоны, фисташковые редколесья и грязевые вулканы. Ночуем в кемпинге парка — точные координаты выдают на месте.',
+        link: 'https://georgiantravelguide.com/ru/nacionalnyy-park-vashlovani' },
+      { place: 'Шатили', region: 'Хевсурети', tags: ['Горы', 'История'], maybe: 'Если дорога открыта',
+        lat: 42.659396, lng: 45.156477, photo: 'shatili.jpg',
+        text: 'Средневековая крепость-деревня из сросшихся каменных башен у границы с Чечнёй. Дорога идёт через перевал Датвиджвари (около 2700 м) и обычно открыта только летом и в начале осени.',
+        link: 'https://www.travelgeorgia.ru/89/' },
+    ];
+
+    /* ---------- Helpers ---------- */
+    const icon = {
+      external: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M12 9.5V13H3V4h3.5"/></svg>',
+      copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5V3h7.5"/></svg>',
+      nav: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14s-4.5-4.3-4.5-7.5a4.5 4.5 0 0 1 9 0C12.5 9.7 8 14 8 14Z"/><circle cx="8" cy="6.5" r="1.5"/></svg>',
+    };
+    const fmt = (n) => n.toFixed(5);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    /* ---------- Stats ---------- */
+    const regions = new Set(stops.map((s) => s.region.split(' · ')[0]));
+    const maybeCount = stops.filter((s) => s.maybe).length;
+    const nights = stops.filter((s) => s.night).length;
+    document.getElementById('stats').innerHTML = [
+      [stops.length, 'точки маршрута'],
+      [regions.size, 'регионов'],
+      [nights, 'ночёвок на природе'],
+      [maybeCount, 'точек «если повезёт»'],
+    ].map(([n, label]) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`).join('');
+
+    /* ---------- Timeline ---------- */
+    const timeline = document.getElementById('timeline');
+    timeline.innerHTML = chapters.map((ch, ci) => {
+      const to = (chapters[ci + 1]?.from ?? stops.length + 1) - 1;
+      const items = stops.slice(ch.from - 1, to).map((s, k) => {
+        const n = ch.from + k;
+        const coords = `${fmt(s.lat)}, ${fmt(s.lng)}`;
+        const tags = [
+          `<span class="tag tag--region">${esc(s.region)}</span>`,
+          ...s.tags.map((t) => `<span class="tag">${esc(t)}</span>`),
+          s.night ? '<span class="tag tag--night">🌙 Ночёвка</span>' : '',
+          s.maybe ? `<span class="tag tag--maybe">⚠ ${esc(s.maybe)}</span>` : '',
+        ].join('');
+        return `
+          <li class="stop" id="stop-${n}" data-n="${n}">
+            <div class="stop__num" aria-hidden="true">${n}</div>
+            <article class="stop__body" aria-labelledby="stop-title-${n}">
+              <img class="stop__photo" src="${IMG}${s.photo}" alt="${esc(s.place)}" loading="lazy" decoding="async">
+              <div class="stop__content">
+                <div class="stop__meta">${tags}</div>
+                <h3 class="stop__title" id="stop-title-${n}"><span class="visually-hidden">Точка ${n}. </span>${esc(s.place)}</h3>
+                <p class="stop__text">${esc(s.text)}</p>
+                <div class="stop__actions">
+                  <a class="btn btn--primary" href="${s.link}" target="_blank" rel="noopener noreferrer">Подробнее ${icon.external}</a>
+                  <a class="btn" href="https://yandex.ru/maps/?pt=${s.lng},${s.lat}&z=13&l=map" target="_blank" rel="noopener noreferrer">${icon.nav} Яндекс</a>
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener noreferrer">${icon.nav} Google</a>
+                  <button class="btn btn--coords js-copy" type="button" data-coords="${coords}" aria-label="Скопировать координаты: ${esc(s.place)}">${icon.copy} ${coords}</button>
+                </div>
+              </div>
+            </article>
+          </li>`;
+      }).join('');
+      const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][ci];
+      return `
+        <section class="chapter" aria-labelledby="ch-${ci}">
+          <div class="chapter__head">
+            <span class="chapter__num">${roman}</span>
+            <h2 class="chapter__title" id="ch-${ci}">${esc(ch.title)}</h2>
+            <span class="chapter__range">Точки ${ch.from}–${to}</span>
+          </div>
+          <ol class="stops" start="${ch.from}">${items}</ol>
+        </section>`;
+    }).join('');
+
+    /* ---------- Copy coords ---------- */
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+    }
+    timeline.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.js-copy');
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.coords);
+        showToast('Координаты скопированы: ' + btn.dataset.coords);
+      } catch {
+        showToast('Не удалось скопировать — выделите координаты вручную');
+      }
+    });
+
+    /* ---------- Header on scroll ---------- */
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header.classList.toggle('is-solid', window.scrollY > window.innerHeight * 0.6);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- Map ---------- */
+    const markers = {};
+    let map;
+    if (window.L) {
+      map = L.map('map', { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        className: 'map-tiles',
+      }).addTo(map);
+
+      const latlngs = stops.map((s) => [s.lat, s.lng]);
+      L.polyline(latlngs, { color: '#8e1f2f', weight: 2.5, opacity: .75, dashArray: '6 7' }).addTo(map);
+
+      stops.forEach((s, i) => {
+        const n = i + 1;
+        const m = L.marker([s.lat, s.lng], {
+          icon: L.divIcon({
+            className: '',
+            html: `<div class="pin${s.maybe ? ' pin--maybe' : ''}">${n}</div>`,
+            iconSize: [30, 30], iconAnchor: [15, 15],
+          }),
+          title: `${n}. ${s.place}`,
+          keyboard: true,
+        }).addTo(map);
+        m.bindTooltip(`${n}. ${esc(s.place)}`, { direction: 'top', offset: [0, -14] });
+        m.on('click', () => {
+          document.getElementById(`stop-${n}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        markers[n] = m;
+      });
+      map.fitBounds(L.latLngBounds(latlngs), { padding: [24, 24] });
+      if (map.getZoom() < 7 && window.matchMedia('(min-width: 961px)').matches) map.setZoom(7);
+      window.addEventListener('resize', () => map.invalidateSize());
+    } else {
+      document.getElementById('map').innerHTML = '<p style="padding:24px">Карта не загрузилась — проверьте подключение к интернету.</p>';
+    }
+
+    /* ---------- Active stop sync ---------- */
+    let activeN = 0;
+    function setActive(n) {
+      if (n === activeN) return;
+      document.querySelector('.stop.is-active')?.classList.remove('is-active');
+      document.getElementById(`stop-${n}`)?.classList.add('is-active');
+      if (markers[activeN]) {
+        const prev = markers[activeN].getElement();
+        prev?.firstElementChild.classList.remove('is-active');
+        prev?.classList.remove('is-front');
+      }
+      if (markers[n]) {
+        const el = markers[n].getElement();
+        el?.firstElementChild.classList.add('is-active');
+        el?.classList.add('is-front');
+        const isDesktop = window.matchMedia('(min-width: 961px)').matches;
+        if (isDesktop && !map.getBounds().pad(-0.15).contains(markers[n].getLatLng())) {
+          map.panTo(markers[n].getLatLng(), { animate: true });
+        }
+      }
+      activeN = n;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) setActive(Number(en.target.dataset.n)); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.stop').forEach((el) => io.observe(el));
+
+    /* Deep link #stop-N: cards are rendered by JS, so scroll after render */
+    if (/^#stop-\d+$/.test(location.hash)) {
+      requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ block: 'center' }));
+    }
+  </script>
+</body>
+</html>

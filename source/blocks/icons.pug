@@ -1,0 +1,10 @@
+mixin icon(name)
+  svg.btn__icon(viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true")
+    if name === 'external'
+      path(d="M9 3h4v4M13 3 7 9M12 9.5V13H3V4h3.5")
+    else if name === 'copy'
+      rect(x="5" y="5" width="8" height="8" rx="1.5")
+      path(d="M3 10.5V3h7.5")
+    else if name === 'pin'
+      path(d="M8 14s-4.5-4.3-4.5-7.5a4.5 4.5 0 0 1 9 0C12.5 9.7 8 14 8 14Z")
+      circle(cx="8" cy="6.5" r="1.5")

@@ -1,11 +1,17 @@
-@import "global/fonts.scss";
+@import "global/variables.scss";
 @import "global/global.scss";
-
 
 @import "blocks/page.scss";
 @import "blocks/header.scss";
 @import "blocks/hero.scss";
-@import "blocks/cards.scss";
-@import "blocks/map.scss";
-@import "blocks/list-reset.scss";
+@import "blocks/kicker.scss";
+@import "blocks/intro.scss";
+@import "blocks/stats.scss";
+@import "blocks/route.scss";
+@import "blocks/chapter.scss";
+@import "blocks/stop.scss";
+@import "blocks/tag.scss";
+@import "blocks/btn.scss";
+@import "blocks/pin.scss";
+@import "blocks/toast.scss";
 @import "blocks/footer.scss";

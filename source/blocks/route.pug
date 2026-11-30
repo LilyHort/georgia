@@ -1,0 +1,69 @@
+- const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+- const fmt = (n) => Number(n).toFixed(5)
+
+section.route#route(aria-label="Маршрут")
+  .route__map#map
+    .route__canvas.js-map(role="region" aria-label="Карта маршрута")
+    .route__legend(aria-hidden="true")
+      span.route__legend-item
+        i.route__legend-dot
+        | Точка маршрута
+      span.route__legend-item
+        i.route__legend-dot.route__legend-dot--maybe
+        | Если повезёт
+
+  .route__timeline
+    each chapter, ci in chapters
+      -
+        const next = chapters[ci + 1]
+        const to = (next ? next.from : stops.length + 1) - 1
+        const chapterStops = stops.slice(chapter.from - 1, to)
+      section.chapter(aria-labelledby=`chapter-${ci}`)
+        .chapter__head
+          span.chapter__num= romans[ci]
+          h2.chapter__title(id=`chapter-${ci}`)= chapter.title
+          span.chapter__range Точки #{chapter.from}–#{to}
+        ol.chapter__stops(start=chapter.from)
+          each s, k in chapterStops
+            -
+              const n = chapter.from + k
+              const coords = `${fmt(s.lat)}, ${fmt(s.lng)}`
+            li.stop.js-stop(
+              id=`stop-${n}`
+              data-n=n
+              data-lat=s.lat
+              data-lng=s.lng
+              data-place=s.place
+              data-maybe=s.maybe ? 'true' : undefined
+            )
+              .stop__num(aria-hidden="true")= n
+              article.stop__body(aria-labelledby=`stop-title-${n}`)
+                img.stop__photo(src=`images/${s.photo}` alt=s.place width="640" height="360" loading="lazy" decoding="async")
+                .stop__content
+                  .stop__meta
+                    span.tag.tag--region= s.region
+                    each t in s.tags
+                      span.tag= t
+                    if s.night
+                      span.tag.tag--night 🌙 Ночёвка
+                    if s.maybe
+                      span.tag.tag--maybe ⚠ #{s.maybe}
+                  h3.stop__title(id=`stop-title-${n}`)
+                    span.visually-hidden Точка #{n}.
+                    |
+                    = s.place
+                  p.stop__text= s.text
+                  .stop__actions
+                    if s.link
+                      a.btn.btn--primary(href=s.link target="_blank" rel="noopener noreferrer")
+                        | Подробнее
+                        +icon('external')
+                    a.btn(href=`https://yandex.ru/maps/?pt=${s.lng},${s.lat}&z=13&l=map` target="_blank" rel="noopener noreferrer")
+                      +icon('pin')
+                      | Яндекс
+                    a.btn(href=`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}` target="_blank" rel="noopener noreferrer")
+                      +icon('pin')
+                      | Google
+                    button.btn.btn--coords.js-copy(type="button" data-coords=coords aria-label=`Скопировать координаты: ${s.place}`)
+                      +icon('copy')
+                      = coords

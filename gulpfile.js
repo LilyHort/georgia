@@ -34,7 +34,7 @@ const PATHS_TO_STATIC = [
 let isDevelopment = true;
 
 export function processMarkup () {
-  return src(`${PATH_TO_SOURCE}**/*.pug`)
+  return src(`${PATH_TO_SOURCE}*.pug`)
     .pipe(plumber())
     .pipe(pug({ pretty: isDevelopment }))
     .pipe(htmlmin({ collapseWhitespace: !isDevelopment }))
